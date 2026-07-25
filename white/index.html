@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DATAFLOW — Визуализация критических данных</title>
+<meta name="description" content="Интегрируйте и визуализируйте ваши критические бизнес-процессы в единой интеллектуальной системе.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="scroll-progress"><span id="progressBar"></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#hero">DATAFLOW</a>
+  <nav class="nav__menu">
+    <a href="#flow">[ платформа ]</a>
+    <a href="#modules">[ решения ]</a>
+    <a href="#stats">[ тарифы ]</a>
+    <a href="#final">[ документация ]</a>
+  </nav>
+  <a class="nav__action" href="#final">[ начать ]</a>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+
+    <div class="hero__bg" aria-hidden="true">
+      <span class="blob blob--violet"></span>
+      <span class="blob blob--teal"></span>
+      <span class="blob blob--gold"></span>
+      <span class="blob blob--blue"></span>
+      <div class="hero__grid-lines"></div>
+    </div>
+
+    <!-- Потоки данных, связывающие карточки с ядром -->
+    <svg class="flows" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gVio" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#b79be0" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#a883dd" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#8f6ed0" stop-opacity=".25"/>
+        </linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8fb6e8" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#6f9fdf" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#5b86c9" stop-opacity=".25"/>
+        </linearGradient>
+        <linearGradient id="gTeal" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stop-color="#7fd6cd" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#4dbdb2" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#3aa39a" stop-opacity=".25"/>
+        </linearGradient>
+        <linearGradient id="gGold" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0" stop-color="#e8c79a" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#d9ab6d" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#c2924f" stop-opacity=".25"/>
+        </linearGradient>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+
+      <g class="flows__glow" filter="url(#soft)">
+        <use href="#pVio"/><use href="#pBlue"/><use href="#pTeal"/><use href="#pGold"/>
+      </g>
+
+      <path id="pVio"  class="flow" d="M250 300 C 470 300, 520 430, 700 470" stroke="url(#gVio)"/>
+      <path id="pBlue" class="flow" d="M250 640 C 480 640, 540 540, 700 500" stroke="url(#gBlue)"/>
+      <path id="pTeal" class="flow" d="M1190 300 C 970 300, 920 430, 740 470" stroke="url(#gTeal)"/>
+      <path id="pGold" class="flow" d="M1190 640 C 960 640, 900 540, 740 500" stroke="url(#gGold)"/>
+
+      <g class="flows__dots">
+        <circle r="4" fill="#a883dd"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#pVio"/></animateMotion></circle>
+        <circle r="2.5" fill="#c0a6ec"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#pVio"/></animateMotion></circle>
+        <circle r="4" fill="#6f9fdf"><animateMotion dur="5s" begin=".6s" repeatCount="indefinite"><mpath href="#pBlue"/></animateMotion></circle>
+        <circle r="2.5" fill="#9dc0f0"><animateMotion dur="5s" begin="2.6s" repeatCount="indefinite"><mpath href="#pBlue"/></animateMotion></circle>
+        <circle r="4" fill="#4dbdb2"><animateMotion dur="4.6s" begin=".3s" repeatCount="indefinite"><mpath href="#pTeal"/></animateMotion></circle>
+        <circle r="2.5" fill="#8ddfd6"><animateMotion dur="4.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#pTeal"/></animateMotion></circle>
+        <circle r="4" fill="#d9ab6d"><animateMotion dur="5.4s" begin=".9s" repeatCount="indefinite"><mpath href="#pGold"/></animateMotion></circle>
+        <circle r="2.5" fill="#eccb9d"><animateMotion dur="5.4s" begin="3s" repeatCount="indefinite"><mpath href="#pGold"/></animateMotion></circle>
+      </g>
+    </svg>
+
+    <div class="hero__inner">
+
+      <div class="hero__head">
+        <p class="hero__eyebrow" data-anim="fade-down">[ AI integrator hub ]</p>
+        <h1 class="hero__title" data-split>Визуализация критических данных.</h1>
+        <p class="hero__sub" data-anim="fade-up" style="--d:.55s">
+          Интегрируйте и визуализируйте ваши критические<br>
+          бизнес-процессы в единой интеллектуальной системе.
+        </p>
+      </div>
+
+      <div class="hero__layout">
+
+        <div class="hero__col hero__col--left">
+          <article class="card card--violet" data-card="left" style="--d:.7s">
+            <span class="card__tag">Data silo</span>
+            <div class="card__vis">
+              <svg viewBox="0 0 160 96" aria-hidden="true">
+                <g class="dg">
+                  <ellipse cx="30" cy="24" rx="13" ry="5"/><path d="M17 24v12c0 2.8 5.8 5 13 5s13-2.2 13-5V24"/>
+                  <ellipse cx="80" cy="48" rx="13" ry="5"/><path d="M67 48v12c0 2.8 5.8 5 13 5s13-2.2 13-5V48"/>
+                  <ellipse cx="130" cy="24" rx="13" ry="5"/><path d="M117 24v12c0 2.8 5.8 5 13 5s13-2.2 13-5V24"/>
+                  <ellipse cx="30" cy="74" rx="11" ry="4"/><ellipse cx="130" cy="74" rx="11" ry="4"/>
+                  <path class="dash" d="M43 30 L67 44 M117 30 L93 44 M38 66 L70 56 M122 66 L90 56"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="card__title">Силосы данных.</h3>
+            <p class="card__text">Полная корпоративная интеграция.</p>
+          </article>
+
+          <article class="card card--blue" data-card="left" style="--d:.85s">
+            <span class="card__tag">Веб</span>
+            <div class="card__vis">
+              <svg viewBox="0 0 160 96" aria-hidden="true">
+                <g class="dg">
+                  <rect x="8" y="10" width="42" height="30" rx="4"/><path d="M8 19h42"/>
+                  <rect x="66" y="10" width="42" height="30" rx="4"/><path d="M66 19h42"/>
+                  <rect x="124" y="8" width="28" height="34" rx="5"/>
+                  <rect x="8" y="58" width="42" height="30" rx="4"/>
+                  <rect x="66" y="56" width="42" height="34" rx="4"/><circle cx="87" cy="70" r="6"/><path d="M77 86c3-6 17-6 20 0"/>
+                  <rect x="124" y="58" width="28" height="30" rx="4"/>
+                  <path class="dash" d="M50 25h16 M108 25h16 M50 73h16 M108 73h16 M29 40v18 M87 40v14"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="card__title">Веб-аналитика.</h3>
+            <p class="card__text">Поведенческий анализ пользователей.</p>
+          </article>
+        </div>
+
+        <!-- ============ 3D ЯДРО ============ -->
+        <div class="stage" id="stage">
+          <div class="stage__floor"></div>
+          <div class="scene">
+            <div class="core" id="core">
+
+              <div class="plate plate--wide" data-box data-w="360" data-d="360" data-h="10" data-x="-180" data-y="-180" data-z="0"></div>
+              <div class="plate plate--mid"  data-box data-w="250" data-d="250" data-h="16" data-x="-125" data-y="-125" data-z="10"></div>
+              <div class="plate plate--top"  data-box data-w="160" data-d="160" data-h="14" data-x="-80"  data-y="-80"  data-z="26"></div>
+
+              <div class="tower tower--violet" data-box data-w="52" data-d="52" data-h="132" data-x="-108" data-y="-96" data-z="26"></div>
+              <div class="tower tower--teal"   data-box data-w="56" data-d="56" data-h="112" data-x="54"   data-y="-104" data-z="26"></div>
+              <div class="tower tower--glass"  data-box data-w="34" data-d="34" data-h="164" data-x="-46"  data-y="34"   data-z="40"></div>
+              <div class="tower tower--glass2" data-box data-w="28" data-d="28" data-h="120" data-x="34"   data-y="20"   data-z="40"></div>
+              <div class="tower tower--slim"   data-box data-w="20" data-d="20" data-h="86"  data-x="-6"   data-y="-118" data-z="26"></div>
+
+              <div class="hub" data-box data-w="88" data-d="88" data-h="118" data-x="-44" data-y="-44" data-z="40"></div>
+
+              <div class="crystal">
+                <span class="crystal__face"></span><span class="crystal__face"></span>
+                <span class="crystal__face"></span><span class="crystal__face"></span>
+              </div>
+
+              <div class="ring ring--1"></div>
+              <div class="ring ring--2"></div>
+
+              <div class="sparks" id="sparks"></div>
+            </div>
+          </div>
+
+          <div class="core__label">
+            <svg class="core__brain" viewBox="0 0 48 44" aria-hidden="true">
+              <path d="M24 6c-3-4-11-4-13 1-5 1-7 6-4 10-3 3-2 9 3 10 0 5 6 8 10 5 1 2 3 3 4 3V6z"/>
+              <path d="M24 6c3-4 11-4 13 1 5 1 7 6 4 10 3 3 2 9-3 10 0 5-6 8-10 5-1 2-3 3-4 3V6z"/>
+              <path d="M17 14c2 1 3 3 3 6M31 14c-2 1-3 3-3 6M14 26c3 0 5 1 6 3M34 26c-3 0-5 1-6 3"/>
+            </svg>
+            <span class="core__name">Core<br>intelligence</span>
+            <span class="core__badge">[ ai integrator hub ]</span>
+          </div>
+        </div>
+
+        <div class="hero__col hero__col--right">
+          <article class="card card--teal" data-card="right" style="--d:.7s">
+            <span class="card__tag">CRM</span>
+            <div class="card__vis">
+              <svg viewBox="0 0 160 96" aria-hidden="true">
+                <g class="dg">
+                  <rect x="6" y="6" width="32" height="13" rx="6.5"/><rect x="45" y="6" width="32" height="13" rx="6.5"/>
+                  <rect x="84" y="6" width="32" height="13" rx="6.5"/><rect x="123" y="6" width="31" height="13" rx="6.5"/>
+                  <path class="dash" d="M38 12.5h7 M77 12.5h7 M116 12.5h7"/>
+                  <rect x="6" y="30" width="32" height="58" rx="4"/><rect x="45" y="30" width="32" height="58" rx="4"/>
+                  <rect x="84" y="30" width="32" height="58" rx="4"/><rect x="123" y="30" width="31" height="58" rx="4"/>
+                  <path d="M12 40h20M12 48h14M12 56h20M12 64h11M51 40h20M51 48h14M51 56h20M90 40h20M90 48h14M90 56h20M129 40h19M129 48h13M129 56h19"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="card__title">CRM-интеграция.</h3>
+            <p class="card__text">Единое представление о клиенте.</p>
+          </article>
+
+          <article class="card card--gold" data-card="right" style="--d:.85s">
+            <span class="card__tag">Bots</span>
+            <div class="card__vis">
+              <svg viewBox="0 0 160 96" aria-hidden="true">
+                <g class="dg">
+                  <rect x="58" y="4" width="44" height="16" rx="4"/>
+                  <path d="M80 31 l16 12 -16 12 -16-12z"/>
+                  <rect x="10" y="36" width="34" height="14" rx="4"/>
+                  <rect x="116" y="36" width="34" height="14" rx="4"/>
+                  <rect x="10" y="62" width="34" height="14" rx="4"/>
+                  <rect x="58" y="66" width="44" height="14" rx="4"/>
+                  <rect x="116" y="62" width="34" height="14" rx="4"/>
+                  <path class="dash" d="M80 20v11 M64 43H44 M96 43h20 M27 50v12 M133 50v12 M80 55v11"/>
+                </g>
+              </svg>
+            </div>
+            <h3 class="card__title">Бот-платформа.</h3>
+            <p class="card__text">Автоматизация диалогов.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero__cta">
+        <a class="btn btn--violet" href="#final" data-anim="fade-up" style="--d:1s">[ Начать проект <span class="btn__arrow">→</span> ]</a>
+        <a class="btn btn--teal" href="#final" data-anim="fade-up" style="--d:1.1s">[ Обсудить в Telegram ]</a>
+        <a class="btn btn--gold" href="#final" data-anim="fade-up" style="--d:1.2s">[ Записаться на демо ]</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint">
+      <span>прокрутите</span>
+      <i></i>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE ============ -->
+  <section class="section flow-section" id="flow">
+    <div class="wrap flow-section__wrap">
+      <aside class="flow-section__aside">
+        <p class="eyebrow" data-anim="fade-up">[ платформа ]</p>
+        <h2 class="h2" data-anim="fade-up" style="--d:.1s">Данные проходят<br>четыре слоя.</h2>
+        <p class="lead" data-anim="fade-up" style="--d:.2s">
+          От разрозненных источников до готовых решений — один непрерывный поток
+          внутри интеллектуального ядра.
+        </p>
+        <div class="flow-section__meter" aria-hidden="true"><span id="flowMeter"></span></div>
+      </aside>
+
+      <ol class="steps" id="steps">
+        <li class="step" data-step>
+          <span class="step__num">01</span>
+          <div>
+            <h3>Сбор</h3>
+            <p>Коннекторы к CRM, ERP, веб-аналитике и бот-платформам. Более 120 источников из коробки, стриминг и батч в одном контуре.</p>
+          </div>
+        </li>
+        <li class="step" data-step>
+          <span class="step__num">02</span>
+          <div>
+            <h3>Нормализация</h3>
+            <p>Единая модель сущностей, дедупликация клиентов, контроль качества и версионирование схем без остановки потока.</p>
+          </div>
+        </li>
+        <li class="step" data-step>
+          <span class="step__num">03</span>
+          <div>
+            <h3>Интеллект</h3>
+            <p>Ядро строит признаки, прогнозирует отток, размечает сегменты и объясняет каждое решение на языке бизнеса.</p>
+          </div>
+        </li>
+        <li class="step" data-step>
+          <span class="step__num">04</span>
+          <div>
+            <h3>Визуализация</h3>
+            <p>Живые дашборды, алерты и обратная запись в рабочие системы — данные возвращаются туда, где принимаются решения.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section stats" id="stats">
+    <div class="wrap">
+      <div class="stats__grid">
+        <div class="stat" data-anim="fade-up">
+          <b class="stat__num" data-count="120" data-suffix="+">0</b>
+          <span>готовых коннекторов</span>
+        </div>
+        <div class="stat" data-anim="fade-up" style="--d:.1s">
+          <b class="stat__num" data-count="99.98" data-suffix="%" data-decimals="2">0</b>
+          <span>доступность контура</span>
+        </div>
+        <div class="stat" data-anim="fade-up" style="--d:.2s">
+          <b class="stat__num" data-count="42" data-suffix=" млрд">0</b>
+          <span>событий в месяц</span>
+        </div>
+        <div class="stat" data-anim="fade-up" style="--d:.3s">
+          <b class="stat__num" data-count="14" data-suffix=" дней">0</b>
+          <span>до первого дашборда</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section class="section modules" id="modules">
+    <div class="wrap">
+      <p class="eyebrow" data-anim="fade-up">[ решения ]</p>
+      <h2 class="h2 h2--center" data-anim="fade-up" style="--d:.1s">Модули ядра.</h2>
+      <div class="modules__grid">
+        <article class="module" data-anim="fade-up"><span class="module__i module__i--violet"></span><h3>Data Lakehouse</h3><p>Единое хранилище сырых и подготовленных данных с разделением слоёв.</p></article>
+        <article class="module" data-anim="fade-up" style="--d:.08s"><span class="module__i module__i--blue"></span><h3>Customer 360</h3><p>Сквозной профиль клиента из всех каналов взаимодействия.</p></article>
+        <article class="module" data-anim="fade-up" style="--d:.16s"><span class="module__i module__i--teal"></span><h3>Realtime Sync</h3><p>Двусторонняя синхронизация с CRM за секунды, а не за сутки.</p></article>
+        <article class="module" data-anim="fade-up" style="--d:.24s"><span class="module__i module__i--gold"></span><h3>Dialog Engine</h3><p>Сценарии ботов, которые видят те же данные, что и аналитик.</p></article>
+        <article class="module" data-anim="fade-up" style="--d:.32s"><span class="module__i module__i--violet"></span><h3>Forecast Lab</h3><p>Прогнозы спроса и оттока с объяснимыми факторами влияния.</p></article>
+        <article class="module" data-anim="fade-up" style="--d:.4s"><span class="module__i module__i--blue"></span><h3>Governance</h3><p>Политики доступа, аудит и прозрачное происхождение каждой метрики.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section final" id="final">
+    <div class="wrap final__inner">
+      <h2 class="h2 h2--center" data-anim="fade-up">Подключите ядро<br>к своим данным.</h2>
+      <p class="lead lead--center" data-anim="fade-up" style="--d:.1s">Пилот на ваших источниках — две недели, без миграции инфраструктуры.</p>
+      <div class="hero__cta final__cta">
+        <a class="btn btn--violet" href="#hero" data-anim="fade-up" style="--d:.2s">[ Начать проект <span class="btn__arrow">→</span> ]</a>
+        <a class="btn btn--teal" href="#hero" data-anim="fade-up" style="--d:.3s">[ Обсудить в Telegram ]</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span class="nav__logo">DATAFLOW</span>
+    <span class="footer__note">© 2026 — визуализация критических данных</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
